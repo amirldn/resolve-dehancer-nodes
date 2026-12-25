@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-The .drx structure written by scripts/dehancer_drx.py is derived from
-davinci-resolve-mcp (https://github.com/samuelgursky/davinci-resolve-mcp),
-also under the MIT License above, with this notice:
-
-Copyright (c) 2025-2026 DaVinci Resolve MCP Contributors and Bradford Operations LLC

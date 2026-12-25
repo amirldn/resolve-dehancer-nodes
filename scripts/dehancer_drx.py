@@ -10,7 +10,7 @@ page. This writes the .drx itself, with every Dehancer slider and dropdown alrea
 Building needs only the standard library. Reading a grade saved by Resolve needs a zstd decoder:
 Python 3.14+, or `pip install zstandard`.
 
-The .drx layout was learned from github.com/samuelgursky/davinci-resolve-mcp (MIT); see LICENSE.
+The .drx layout was learned from github.com/samuelgursky/davinci-resolve-mcp (MIT); see THIRD_PARTY_NOTICES.md.
 """
 import argparse, json, re, struct, sys, time, uuid
 

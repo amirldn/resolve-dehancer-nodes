@@ -127,6 +127,6 @@ The tests cover building, reading and applying grades, using a stand-in for Reso
 
 ## Credit and licence
 
-The `.drx` layout comes from the work of [davinci-resolve-mcp](https://github.com/samuelgursky/davinci-resolve-mcp) (MIT). This project is also under the MIT licence. See [LICENSE](LICENSE).
+The `.drx` layout comes from the work of [davinci-resolve-mcp](https://github.com/samuelgursky/davinci-resolve-mcp) (MIT). This project is also under the MIT licence. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 This is an unofficial project, not affiliated with Dehancer or Blackmagic Design. It contains no plugin code.
