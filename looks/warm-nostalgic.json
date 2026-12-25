@@ -1,0 +1,18 @@
+{
+  "description": "Warm, soft home-movie look: Kodak Gold 200 on Endura paper with strong halation and bloom. For a DaVinci Wide Gamut / Intermediate timeline.",
+  "params": {
+    "inputSource": "dvr_wg_intermediate", "inputTemperature": 5, "inputTint": 3,
+    "profileEnabled": true, "profileList": "kodak-gold-200",
+    "developerEnabled": true, "developerContrastBase": 6, "developerColorBoost": 28,
+    "filmCompressionGroupEnabled": true, "compressionLevel": 70,
+    "expandEnabled": true, "blackPoint": -5, "whitePoint": 92,
+    "printCorrectionEnabled": true, "printProfileList": "kodak:endura-glossy:paper", "printCorrectionContrast": -20, "printCorrectionColorDensity": 8,
+    "colorHeadEnabled": true, "colorHeadShadowsHue": -18, "colorHeadHighlightsHue": -12,
+    "grainEnabled": true, "grainProfileSelector": "custom", "grainAmount": 1, "grainSizeScale": 1, "grainResolutionFactor": 100,
+    "grainShadows": 25, "grainMidtones": 84, "grainHighlights": 100, "grainColorAmount": 5,
+    "halationEnabled": true, "halationProfileSelector": "custom", "halationOpacity": 75, "halationPower": 60, "halationDiffusion": 25, "halationSaveLights": 35,
+    "bloomCorrectionEnabled": true, "bloomProfileSelector": "custom", "bloomImpact": 50, "bloomHighlightsThreshold": 60, "bloomDiffusionDepth": 80, "bloomAmplifyBrightness": 55,
+    "vignetteEnabled": true, "vignetteExposure": -0.2,
+    "precisionComputation": "normal"
+  }
+}
