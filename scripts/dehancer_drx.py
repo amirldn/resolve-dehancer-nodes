@@ -32,10 +32,29 @@ CHOICES = {
     "filmBreathProfileSelector": "custom 8mm 16mm 35mm 65mm".split(),
     "gateWeaveProfileSelector": "custom 8mm 16mm 35mm 65mm".split(),
     "filmDamageGlobalPresetSelector": "custom super_8mm super_16mm super_35mm 65_70mm".split(),
+    "overscanGateSelector": """film_gates_super_8mm_133 film_gates_standard_16mm_137 film_gates_super_16mm_166 film_gates_ultra_16mm_185
+        film_gates_academy_super_35mm_137 film_gates_widescreen_35mm_185 film_gates_ultra_panavision_65mm_276""".split(),
+    "overscanGateShapeShapeSelector": "film_gate_neat_normal film_gate_neat_sharp film_gate_neat_rounded film_gate_empty".split(),
     "precisionComputation": ["half", "normal"],
 }
+# Menus that Resolve stores by position. Written as a plain number instead, the node still shows up and
+# Resolve reports success, but Dehancer does nothing at all to the picture.
+MENUS = {
+    "colorMode": ["Normal", "Luma"],
+    "grainResolutionType": ["Negative", "Positive"],
+    "grainTypeGenerator": ["Analogue", "Noise"],
+    "overscanPerforationType": ["Negative", "Positive", "OFF"],
+    "overscanOrientation": ["Vertical", "Horizontal"],
+}
 TEXT_PARAMS = {*CHOICES, "profileList", "inputVendorId", "inputModelId", "inputFormatId"}
-SWITCHES = {"grainIsClustered", "halationMaskMode", "bloomMaskMode", "printCorrectionFilmEmulation", "gateWeaveKeepSize", "colorHeadGang"}
+SWITCHES = {
+    "grainIsClustered", "halationMaskMode", "bloomMaskMode", "printCorrectionFilmEmulation", "gateWeaveKeepSize", "colorHeadGang",
+    "filmDamageAmountJitter", "overscanGateChangingOn", "overscanFlip", "vignetteMaskMode", "vignettePositionInteraction",
+}
+
+
+def is_switch(name):
+    return name in SWITCHES or name.lower().endswith("enabled")
 
 
 # ---- protobuf writing -------------------------------------------------------------------------
@@ -96,9 +115,12 @@ _MARK = _bytes(1, _int(1, 0xC0000001), _bytes(2, _int(2, 2)))
 def check(params):
     """Raise ValueError for a value that Resolve would accept silently and Dehancer would then ignore."""
     for name, value in params.items():
-        if name in CHOICES and value not in CHOICES[name]:
-            raise ValueError(f"{name}: {value!r} is not one of {', '.join(CHOICES[name])}")
-        switch = name in SWITCHES or name.lower().endswith("enabled")
+        options = CHOICES.get(name) or MENUS.get(name)
+        if options:
+            if value not in options:
+                raise ValueError(f"{name}: {value!r} is not one of {', '.join(options)}")
+            continue
+        switch = is_switch(name)
         if switch and not isinstance(value, bool):
             raise ValueError(f"{name}: use true or false, not {value!r}")
         if name in TEXT_PARAMS and not isinstance(value, str):
@@ -108,6 +130,9 @@ def check(params):
 
 
 def _value(name, x):
+    if name in MENUS:
+        index = MENUS[name].index(x)
+        return _bytes(4, _int(1, index * 2) if index else b"")
     if isinstance(x, str):
         return _bytes(5, x)
     if isinstance(x, bool) or name in INT_PARAMS:
@@ -215,7 +240,10 @@ def _all(b, field):
 
 
 def read(drx_text):
-    """Return [{"plugin", "node", "params"}] for each plugin found in a .drx. Checkboxes come back as 0 or 1."""
+    """Return [{"plugin", "node", "params"}] for each plugin found in a .drx.
+
+    For Dehancer, the params can go straight back into build().
+    """
     body = re.search(r"<pClipFullVer>.*?<Body>([0-9a-fA-F]+)</Body>", drx_text, re.S)
     if not body:
         raise ValueError("no clip grade found in this file")
@@ -228,17 +256,22 @@ def read(drx_text):
                 for entry in _all(tools, 1):
                     for wrapped in _all(entry, 2):
                         for ofx in _all(wrapped, 21):
-                            params = {}
+                            params, plugin = {}, _all(ofx, 2)[0].decode()
                             for p in _all(ofx, 5):
+                                name = _all(p, 1)[0].decode()
                                 v = list(_fields(_all(p, 2)[0]))
                                 kind, x = v[0] if v else (0, None)
                                 if kind == 4:  # numbered menu, stored as a zigzag index
                                     n = (_all(x, 1) or [0])[0]
-                                    x = {"choice": n >> 1 ^ -(n & 1)}
+                                    n = n >> 1 ^ -(n & 1)
+                                    menu = MENUS.get(name, []) if plugin == PLUGIN_ID else []
+                                    x = menu[n] if 0 <= n < len(menu) else {"choice": n}
                                 elif isinstance(x, bytes):
                                     x = x.decode("utf-8", "replace") if kind == 5 else x.hex()
-                                params[_all(p, 1)[0].decode()] = x
-                            found.append({"plugin": _all(ofx, 2)[0].decode(), "node": _all(node, 1)[0], "params": params})
+                                elif plugin == PLUGIN_ID and is_switch(name):
+                                    x = bool(x)
+                                params[name] = x
+                            found.append({"plugin": plugin, "node": _all(node, 1)[0], "params": params})
     return found
 
 

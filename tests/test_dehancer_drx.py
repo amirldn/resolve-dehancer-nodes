@@ -39,6 +39,22 @@ class DrxTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             d.build({"printProfileList": "kodak-2383"})
 
+    def test_film_gate_and_menus_survive_a_round_trip(self):
+        for menu in ("Negative", "Positive", "OFF"):
+            look = {"overscanEnabled": True, "overscanGateSelector": "film_gates_super_8mm_133", "overscanPerforationType": menu}
+            got = d.read(d.build(look))[0]["params"]
+            self.assertEqual(got, look)
+            self.assertIs(got["overscanEnabled"], True)
+
+    def test_menu_is_stored_by_position(self):
+        # The bytes Resolve uses: field 4, holding a zigzag index that is left out when it is 0.
+        self.assertEqual(d._value("overscanPerforationType", "OFF"), bytes.fromhex("22020804"))
+        self.assertEqual(d._value("overscanPerforationType", "Negative"), bytes.fromhex("2200"))
+
+    def test_menu_refuses_a_number(self):
+        with self.assertRaises(ValueError):
+            d.build({"colorMode": 1})
+
     def test_stored_frame_handles_more_than_one_block(self):
         data = bytes(range(256)) * 1200
         self.assertEqual(self.unpack(d._zstd_store(data)), data)

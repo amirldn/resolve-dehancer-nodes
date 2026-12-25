@@ -8,7 +8,7 @@ description: Applies and controls the Dehancer Pro film emulation plugin on DaVi
 Resolve's scripting API can add a plugin to a clip but has no call for changing the plugin's controls on the Color page. Two obvious routes disappoint:
 
 - `TimelineItem.AddEffect("ofx", ...)` adds Dehancer, but leaves it on its defaults with no way to change them.
-- A Dehancer tool in a Fusion comp accepts `SetInput`, and looks right until the project is reopened or the timeline is duplicated. Then the dropdowns (input source, film, print, grain profile) go back to defaults while the sliders stay. The picture turns blown out or purple.
+- A Dehancer tool in a Fusion comp accepts `SetInput`, and looks right until the project is reopened or the timeline is duplicated. Then the dropdowns (input source, film, print, grain profile) go back to defaults while the sliders stay. The picture turns blown out or purple. Updating Dehancer to 7.3.4 does not fix this.
 
 What works is writing a `.drx` grade file with the settings already inside, then applying it with `Graph.ApplyGradeFromDRX`. The scripts here do that.
 
@@ -17,7 +17,7 @@ What works is writing a `.drx` grade file with the settings already inside, then
 - DaVinci Resolve Studio with external scripting set to Local, or a Resolve MCP server that runs Python inside Resolve
 - Dehancer Pro v7, installed and activated (`com.dehancer.film_pro.v7`)
 
-Tested on Resolve Studio 21.2.2 on a Mac. On another version, try one clip first.
+Tested on Resolve Studio 21.2.2 on a Mac, with Dehancer Pro 7.0.1 and 7.3.4. Looks applied under 7.0.1 rendered the same after updating to 7.3.4. On another version, try one clip first.
 
 ## Steps
 
@@ -51,14 +51,15 @@ Tested on Resolve Studio 21.2.2 on a Mac. On another version, try one clip first
 - Settings can't change over time within a shot. Split the clip, or animate exposure and colour in Fusion, which runs before the Color page.
 - One node per clip. To combine this with other nodes, build the tree once in Resolve and copy it with `CopyGrades`.
 - To change one setting later, build the full look again and apply it with `--replace`. That also resets anything added to the node by hand.
-- A border or matte belongs on a track above the footage, so that halation and grain don't spill over it. A still added with `AppendToTimeline` may land one frame long; stretch it with `SetEnd`.
+- For a film gate with rounded edges and sprocket holes, use the Overscan controls in `references/parameters.md`. They need a version newer than 7.0.1.
+- Any other border or matte belongs on a track above the footage, so that halation and grain don't spill over it. A still added with `AppendToTimeline` may land one frame long; stretch it with `SetEnd`.
 
 ## When something looks wrong
 
 | What you see | Likely cause |
 |---|---|
 | Purple, washed out or blown out | `inputSource` doesn't match the timeline |
-| The node is there but nothing changed | The plugin id or instance id differs in this version. Export a still of a hand-made Dehancer node as `.drx` and compare it using `dehancer_drx.py read` |
+| The node is there but nothing changed | A setting has the wrong type for its control, or the plugin id or instance id differs in this version. Export a still of a hand-made Dehancer node as `.drx` and compare it using `dehancer_drx.py read` |
 | Halation or bloom missing | `halationEnabled` or `bloomCorrectionEnabled` isn't on |
 | Grain far too strong | `grainShadows`, `grainMidtones` and `grainHighlights` drive it. `grainAmount` does much less |
 | It was fine until the project was reopened | Dehancer is in a Fusion comp. Move it here |

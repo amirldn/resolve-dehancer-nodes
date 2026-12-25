@@ -16,7 +16,7 @@ A `.drx` file is a saved Resolve grade. These scripts write one with the Dehance
 
 You don't need any Python packages to build or apply a look. Reading a grade that Resolve saved needs Python 3.14 or later, or `pip install zstandard`.
 
-Tested on Resolve Studio 21.2.2 on macOS with Dehancer Pro 7.0.1. Windows and Linux are untested.
+Tested on Resolve Studio 21.2.2 on macOS with Dehancer Pro 7.0.1 and 7.3.4. Windows and Linux are untested.
 
 ## Quick start
 

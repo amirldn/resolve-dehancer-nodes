@@ -1,6 +1,6 @@
 # Dehancer Pro v7 controls
 
-Read from Dehancer Pro 7.0.1 in Resolve Studio 21.2.2. The names in the second column are the ones that Dehancer shows on screen. A switch takes `true` or `false`.
+Read from Dehancer Pro 7.3.4 and 7.0.1 in Resolve Studio 21.2.2. Differences between the two are noted. The names in the second column are the ones that Dehancer shows on screen. A switch takes `true` or `false`.
 
 Contents: [Dropdowns](#dropdowns) · [Film stocks](#film-stocks) · [Sliders and switches](#sliders-and-switches)
 
@@ -14,6 +14,13 @@ Contents: [Dropdowns](#dropdowns) · [Film stocks](#film-stocks) · [Sliders and
 | `halationProfileSelector` | Halation Profile | `custom`, `8mm`, `8mm_no_remjet`, `16mm`, `16mm_no_remjet`, `35mm`, `35mm_no_remjet`, `65mm`, `65mm_no_remjet` |
 | `bloomProfileSelector` | Bloom Profile | `custom`, `8mm`, `16mm`, `35mm`, `65mm` |
 | `precisionComputation` | Quality | `half`, `normal` |
+| `overscanGateSelector` | Overscan Gate Type (not in 7.0.1) | `film_gates_super_8mm_133`, `film_gates_standard_16mm_137`, `film_gates_super_16mm_166`, `film_gates_ultra_16mm_185`, `film_gates_academy_super_35mm_137`, `film_gates_widescreen_35mm_185`, `film_gates_ultra_panavision_65mm_276` |
+| `overscanGateShapeShapeSelector` | Overscan Gate Shape (not in 7.0.1) | `film_gate_neat_normal`, `film_gate_neat_sharp`, `film_gate_neat_rounded`, `film_gate_empty` |
+| `colorMode` | Expand Color Mode | `Normal`, `Luma` |
+| `grainResolutionType` | Film Grain Film Type | `Negative`, `Positive` |
+| `grainTypeGenerator` | Film Grain Mode | `Analogue`, `Noise` |
+| `overscanPerforationType` | Overscan Perforation Mode (not in 7.0.1) | `Negative`, `Positive`, `OFF` |
+| `overscanOrientation` | Overscan Film Orientation (not in 7.0.1) | `Vertical`, `Horizontal` |
 | `profileList` | Film Profile | see below |
 
 `filmBreathProfileSelector` and `gateWeaveProfileSelector` take the same values as the bloom profile. `filmDamageGlobalPresetSelector` takes `custom`, `super_8mm`, `super_16mm`, `super_35mm` or `65_70mm`.
@@ -167,7 +174,7 @@ The 63 values for `profileList`. The list depends on which profiles Dehancer has
 | `grainEnabled` | Grain on | switch | on |
 | `grainSizeScale` | Size | 1 to 48 | 1 |
 | `grainAmount` | Amount | 0 to 100 | 20 |
-| `grainResolutionFactor` | Film Resolution | 0 to 100 | 50 |
+| `grainResolutionFactor` | Film Resolution | 0 to 100 | 75 (50 in 7.0.1) |
 | `grainShadows` | Shadows | 0 to 100 | 50 |
 | `grainMidtones` | Midtones | 0 to 100 | 75 |
 | `grainHighlights` | Highlights | 0 to 100 | 50 |
@@ -215,6 +222,7 @@ The 63 values for `profileList`. The list depends on which profiles Dehancer has
 | `vignetteGradientSize` | Size | 0 to 100 | 50 |
 | `vignetteGradientFeather` | Feather | 0 to 100 | 100 |
 | `vignetteRatio` | Aspect Ratio | -100 to 100 | 0 |
+| `vignetteMaskMode` | Mask Mode (not in 7.0.1) | switch | off |
 
 ### Film Breath
 
@@ -251,6 +259,25 @@ The 63 values for `profileList`. The list depends on which profiles Dehancer has
 | `filmDamageGlobalPeriod` | Global Period (whole number) | 1 to 120 | 1 |
 | `filmDamageGlobalOpacity` | Global Opacity | 0 to 100 | 100 |
 | `filmDamageGlobalChromaticity` | Global Chromaticity | 0 to 100 | 100 |
+| `filmDamageAmountJitter` | Amount Jitter (not in 7.0.1) | switch | on |
+
+### Overscan
+
+Shows the picture inside a film gate, with the frame edge, sprocket holes and parts of the frames next to it. Not in 7.0.1, which ignores these settings.
+
+| Id | On screen | Range | Default |
+|---|---|---|---|
+| `overscanEnabled` | Overscan on | switch | off |
+| `overscanScale` | Scale | 0 to 100 | 0 |
+| `overscanExposure` | Exposure | -2 to 2 | 0 |
+| `overscanLensZoom` | Lens Zoom | 0 to 100 | 100 |
+| `overscanLensOffsetX` | Offset X | -100 to 100 | 0 |
+| `overscanLensOffsetY` | Offset Y | -100 to 100 | 0 |
+| `overscanGateDefocus` | Gate Defocus | 0 to 100 | 0 |
+| `overscanGateChangingOn` | Static Gate | switch | on |
+| `overscanFlip` | Flip | switch | off |
+
+At `overscanScale` 0 the whole gate and its surroundings show. Higher values zoom in: around 55 the frame nearly fills a 4:3 picture, and at 100 the gate is almost out of sight.
 
 ### Output
 

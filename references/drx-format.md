@@ -32,6 +32,8 @@ Field 21 holds the marker `0x4F4659`, the plugin id, the context, an enabled fla
 | Slider | 2, 64-bit float |
 | Checkbox or whole number | 3, integer |
 | Dropdown with text ids, as Dehancer uses | 5, string |
-| Dropdown with numbered options | 4, zigzag index, empty for 0 (not written by this generator) |
+| Dropdown stored by position | 4, zigzag index, empty for 0 |
+
+The type has to match the control. A menu written as a plain number leaves the node in place, and Resolve reports success, but Dehancer then does nothing at all to the picture. A control name that the installed version doesn't know is just ignored.
 
 Dehancer's control names are the same in Fusion. To list them, add Dehancer to a Fusion comp and read `INPS_ID` from each input's attributes. For a dropdown's options, read `INPIDT_ComboControl_ID`.
